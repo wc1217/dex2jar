@@ -65,6 +65,9 @@ public class Dex2jarCmd extends BaseCmd {
             description = "instructs ASM to compute frames - experimental!")
     private boolean computeFrames = false;
 
+    @Opt(longOpt = "skip-class", description = "skip-class")
+    private String skipClass = "";
+
     @Override
     protected void doCommandLine() throws Exception {
         if (remainingArgs.length == 0) {
@@ -109,7 +112,7 @@ public class Dex2jarCmd extends BaseCmd {
             Dex2jar.from(reader).withExceptionHandler(handler).reUseReg(reuseReg).topoLogicalSort()
                     .skipDebug(!debugInfo).optimizeSynchronized(this.optmizeSynchronized).printIR(printIR)
                     .noCode(noCode).skipExceptions(skipExceptions).dontSanitizeNames(dontSanitizeNames)
-                    .computeFrames(computeFrames).to(file);
+                    .computeFrames(computeFrames).skipClass(skipClass).to(file);
 
             if (!notHandleException) {
                 if (handler.hasException()) {

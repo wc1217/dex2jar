@@ -250,7 +250,8 @@ public class DexFileReader implements BaseDexFileReader {
             System.err.println("Unknown DEX version. Trying anyway...");
             //throw new DexException("not support version.");
         }
-        this.dexVersion = version;
+        // System.err.println("DEX version toMiniAndroidApiLevel: " + DexConstants.toMiniAndroidApiLevel(version));
+        this.dexVersion = DEX_038;
         in.order(ByteOrder.LITTLE_ENDIAN);
 
         // skip uint checksum

@@ -521,7 +521,8 @@ public class Dex2Asm {
         }
 
         int version = dexVersion >= DexConstants.DEX_037 ? Opcodes.V1_8 : Opcodes.V1_6;
-        cv.visit(version, access, toInternalName(classNode.className), signature,
+        // System.err.println("java version: " + version + ", 0x" + Integer.toHexString(dexVersion));
+        cv.visit(Opcodes.V1_8, access, toInternalName(classNode.className), signature,
                 classNode.superClass == null ? null : toInternalName(classNode.superClass), interfaceInterNames);
 
         List<InnerClassNode> innerClassNodes = new ArrayList<>(5);
